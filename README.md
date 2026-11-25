@@ -96,6 +96,16 @@ webdelta/
 └── README.md
 ```
 
+## Wiki / Документация
+
+Тексты для [GitHub Wiki](https://github.com/vkudymov/webdelta/wiki) лежат в папке [`wiki/`](wiki/). См. [`wiki/README.md`](wiki/README.md).
+
+После первого сохранения страницы в Wiki на GitHub:
+
+```bash
+./wiki/publish-to-github.sh
+```
+
 ## Локализация / Localization
 
 Интерфейс поддерживает два языка:
