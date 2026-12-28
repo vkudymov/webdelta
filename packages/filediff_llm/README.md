@@ -1,8 +1,10 @@
 # filediff-llm
 
-Aligns paragraphs of two document versions by content, then asks an OpenAI-compatible model whether the remaining fragments still mean the same thing.
+Aligns paragraphs of two document versions by content, then asks a model whether the remaining fragments still mean the same thing.
 
 A paragraph inserted at the top does not mark every following paragraph as changed. Rewording with the same obligation is not a content change. A different number, date, or duty is.
+
+Supported backends: OpenAI-compatible servers (LM Studio, OpenAI, DeepSeek), GigaChat, YandexGPT.
 
 ```python
 from filediff_llm import JsonlUsageStore, OpenAICompatibleProvider, align_and_compare
@@ -21,4 +23,4 @@ diff = await align_and_compare(
 )
 ```
 
-`list_models(base_url, api_key)` reads `GET /v1/models`. Swap `base_url` and `api_key` for a paid provider without changing callers. Token use is appended as JSONL.
+`create_provider("gigachat"|"yandexgpt"|"openai", ...)` builds the matching backend. `list_models(base_url, api_key)` still reads OpenAI-compatible `GET /v1/models`. Token use is appended as JSONL.

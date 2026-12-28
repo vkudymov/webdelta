@@ -25,6 +25,10 @@ frontend/out/
 .env.local
 .env.*.local
 
+# Saved LLM API keys and model lists (local only)
+filediff-providers.json
+filediff-providers.json.tmp
+
 # Vite
 .vite/
 
@@ -50,3 +54,6 @@ results/
 
 # App logs (JSONL by day: success.log / errors.log)
 log/
+
+# Local clone of github.com/OWNER/REPO.wiki
+.wiki-publish/

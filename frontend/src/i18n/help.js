@@ -143,16 +143,16 @@ export const helpContent = {
         blocks: [
           {
             type: "p",
-            text: "Для сверки файлов в шапке («Модель») нужен OpenAI-совместимый сервер. Обычно это LM Studio на этом же компьютере.",
+            text: "Для сверки файлов в шапке («Модель») нужен доступ к языковой модели. Подключения и список моделей задаются в интерфейсе и сохраняются локально.",
           },
           {
             type: "steps",
             items: [
-              "Установите LM Studio, скачайте модель и включите локальный сервер (по умолчанию http://127.0.0.1:1234/v1).",
-              "Загрузите модель в LM Studio, чтобы она реально отвечала на запросы.",
-              "В файле .env рядом с приложением (у portable Windows — рядом с WebDelta.exe) задайте FILEDIFF_BASE_URL=http://127.0.0.1:1234/v1 и FILEDIFF_API_KEY=lm-studio. FILEDIFF_MODEL можно оставить пустым — тогда берётся первая доступная модель.",
-              "Перезапустите ВебДельту. Кнопка «Модель» должна стать активной, в списке появятся имена моделей.",
-              "Выберите «Модель», нужную модель в списке и снова нажмите «Показать дельту».",
+              "В шапке нажмите «API».",
+              "Нажмите «Добавить API», выберите тип: OpenAI / LM Studio / DeepSeek, GigaChat или YandexGPT.",
+              "Укажите адрес (для OpenAI-совместимых), ключ и при необходимости Folder ID или Scope. Нажмите «Сохранить».",
+              "Нажмите «Загрузить модели с API» или добавьте имя модели вручную.",
+              "Нажмите «Использовать» у нужной модели. Затем в шапке выберите «Модель» и «Показать дельту».",
             ],
           },
           {
@@ -398,16 +398,16 @@ export const helpContent = {
         blocks: [
           {
             type: "p",
-            text: "File comparison in the header (Model) needs an OpenAI-compatible server. That is usually LM Studio on the same computer.",
+            text: "File comparison in the header (Model) needs a language model. Connections and the model list are set in the UI and saved locally.",
           },
           {
             type: "steps",
             items: [
-              "Install LM Studio, download a model, and start the local server (default http://127.0.0.1:1234/v1).",
-              "Load the model in LM Studio so it actually answers requests.",
-              "In the .env file next to the app (for portable Windows, next to WebDelta.exe) set FILEDIFF_BASE_URL=http://127.0.0.1:1234/v1 and FILEDIFF_API_KEY=lm-studio. FILEDIFF_MODEL may stay empty — the first available model is used.",
-              "Restart WebDelta. The Model button should become active and names should appear in the list.",
-              "Select Model, pick a model, and click Show Delta again.",
+              "In the header, click API.",
+              "Click Add API and choose the type: OpenAI / LM Studio / DeepSeek, GigaChat, or YandexGPT.",
+              "Enter the URL (for OpenAI-compatible APIs), the key, and Folder ID or Scope if needed. Click Save.",
+              "Click Load models from API, or add a model name manually.",
+              "Click Use on the model you want. Then choose Model in the header and click Show Delta.",
             ],
           },
           {

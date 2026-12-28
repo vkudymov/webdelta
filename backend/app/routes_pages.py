@@ -1179,6 +1179,7 @@ async def compare(body: CompareRequest, request: Request):
             check_name=check_name,
             model=body.compareModel,
             locale=body.locale,
+            provider_id=body.compareProviderId,
         )
 
     # Agent explanation (optional, added later by agent module)

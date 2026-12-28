@@ -6,11 +6,12 @@ import { useStorageSource } from "../lib/storage";
 import { useCompareEngine } from "../lib/compareEngine";
 import { useTranslation } from "../hooks/useTranslation";
 
-export default function Header({ onOpenHelp }) {
+export default function Header({ onOpenHelp, onOpenModels }) {
   const { locale, setLocale } = useContext(LocaleContext);
   const { source, setSource, supabaseConfigured } = useStorageSource();
-  const { engine, setEngine, model, setModel, models, available } = useCompareEngine();
+  const { engine, setEngine, model, providerId, setModel, models, modelOptions, available } = useCompareEngine();
   const { t } = useTranslation();
+  const selectedKey = providerId && model ? `${providerId}::${model}` : model;
 
   return (
     <header className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg">
@@ -68,20 +69,30 @@ export default function Header({ onOpenHelp }) {
           >
             {t("engineModel")}
           </button>
-          {engine === "llm" && models.length > 0 && (
+          {engine === "llm" && (modelOptions.length > 0 || models.length > 0) && (
             <select
-              value={model}
+              value={selectedKey}
               onChange={(event) => setModel(event.target.value)}
               aria-label={t("engineModel")}
-              className="max-w-[14rem] rounded-lg bg-white px-2 py-1.5 text-sm font-medium text-blue-800"
+              className="max-w-[16rem] rounded-lg bg-white px-2 py-1.5 text-sm font-medium text-blue-800"
             >
-              {models.map((item) => (
-                <option key={item} value={item}>
-                  {item}
+              {(modelOptions.length
+                ? modelOptions
+                : models.map((item) => ({ providerId: "", model: item, label: item }))
+              ).map((item) => (
+                <option key={`${item.providerId}::${item.model}`} value={item.providerId ? `${item.providerId}::${item.model}` : item.model}>
+                  {item.label || item.model}
                 </option>
               ))}
             </select>
           )}
+          <button
+            type="button"
+            onClick={onOpenModels}
+            className="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/20 transition-all"
+          >
+            {t("modelsApi")}
+          </button>
           <button
             type="button"
             onClick={onOpenHelp}

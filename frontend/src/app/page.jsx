@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import HelpDialog from "../components/HelpDialog";
+import ModelSettingsDialog from "../components/ModelSettingsDialog";
 import UrlInput from "../components/UrlInput";
 import ActionButtons from "../components/ActionButtons";
 import DiffViewer from "../components/DiffViewer";
@@ -19,7 +20,7 @@ import { formatSnapshotLabel } from "../lib/snapshotLabel";
 function AppContent() {
   const { t, locale } = useTranslation();
   const { source } = useStorageSource();
-  const { engine, model } = useCompareEngine();
+  const { engine, model, providerId, refresh } = useCompareEngine();
   const [url, setUrl] = useState("");
   const [checkName, setCheckName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -32,6 +33,7 @@ function AppContent() {
   const [versionA, setVersionA] = useState(null);
   const [versionB, setVersionB] = useState(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [modelsOpen, setModelsOpen] = useState(false);
 
   const showNotification = (type, message) => {
     setNotification({ type, message });
@@ -135,6 +137,7 @@ function AppContent() {
           checkName: (versionA.checkName || checkName).trim() || null,
           compareEngine: engine,
           compareModel: engine === "llm" ? model || null : null,
+          compareProviderId: engine === "llm" ? providerId || null : null,
         }),
       });
 
@@ -232,7 +235,7 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-      <Header onOpenHelp={() => setHelpOpen(true)} />
+      <Header onOpenHelp={() => setHelpOpen(true)} onOpenModels={() => setModelsOpen(true)} />
 
       <main className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-[320px_minmax(0,1fr)] gap-6 items-start">
         <SavedPages
@@ -292,6 +295,18 @@ function AppContent() {
       )}
 
       {helpOpen ? <HelpDialog onClose={() => setHelpOpen(false)} /> : null}
+      {modelsOpen ? (
+        <ModelSettingsDialog
+          onClose={() => setModelsOpen(false)}
+          onChanged={async () => {
+            try {
+              await refresh();
+            } catch {
+              // keep current header state if refresh fails
+            }
+          }}
+        />
+      ) : null}
     </div>
   );
 }

@@ -31,6 +31,7 @@ class CompareRequest(BaseModel):
     source: Literal["results", "supabase"] | None = None
     compareEngine: Literal["hash", "llm"] = "hash"
     compareModel: str | None = None
+    compareProviderId: str | None = None
 
 
 class DownloadResponse(BaseModel):
