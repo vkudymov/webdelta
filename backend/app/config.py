@@ -35,10 +35,18 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4.1-mini"
 
     # File meaning compare (optional package filediff-llm). Separate from the page explainer.
+    # FILEDIFF_PROVIDER: openai (LM Studio / OpenAI / DeepSeek) | gigachat | yandexgpt
+    filediff_provider: str = "openai"
     filediff_base_url: str = "http://127.0.0.1:1234/v1"
     filediff_model: str = ""
     filediff_api_key: str = "lm-studio"
     filediff_usage_path: str = str(ROOT_DIR / "results" / "filediff-usage.jsonl")
+    filediff_gigachat_scope: str = "GIGACHAT_API_PERS"
+    filediff_gigachat_client_id: str = ""
+    filediff_yandex_folder_id: str = ""
+    filediff_verify_ssl: bool = True
+    filediff_ca_bundle: str = ""
+    filediff_store_path: str = str(ROOT_DIR / "filediff-providers.json")
 
     # Post analyzer (delta explainer): provider switch
     analyzer_provider: str = "openai"  # "openai" | "lmstudio"
@@ -68,4 +76,7 @@ def _resolve_under_root(p: str) -> str:
 settings.results_dir = _resolve_under_root(settings.results_dir)
 settings.log_dir = _resolve_under_root(settings.log_dir)
 settings.filediff_usage_path = _resolve_under_root(settings.filediff_usage_path)
+if (settings.filediff_ca_bundle or "").strip():
+    settings.filediff_ca_bundle = _resolve_under_root(settings.filediff_ca_bundle.strip())
+settings.filediff_store_path = _resolve_under_root(settings.filediff_store_path)
 

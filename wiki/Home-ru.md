@@ -116,7 +116,7 @@
 | `RESULTS_DIR` | Папка снимков (по умолчанию `results`) |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Облако (опционально) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Объяснение дельты (опционально) |
-| `FILEDIFF_BASE_URL`, `FILEDIFF_MODEL` | Сверка файлов в режиме «Модель» |
+| `FILEDIFF_PROVIDER`, `FILEDIFF_MODEL` | Сверка файлов в режиме «Модель» (`openai` / `gigachat` / `yandexgpt`) |
 | `PLAYWRIGHT_CHANNEL` | Канал браузера (`chrome-beta` или пусто — встроенный Chromium) |
 
 Полный список: [[Configuration-ru]].

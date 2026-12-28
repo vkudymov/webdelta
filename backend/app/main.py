@@ -14,7 +14,17 @@ from . import applog
 from .config import ROOT_DIR, settings
 from .agent import build_explainer
 from .repository import get_repo
-from .filediff_bridge import filediff_status
+from .filediff_bridge import filediff_status, refresh_provider_models
+from .filediff_store import (
+    add_model,
+    create_provider_entry,
+    delete_provider_entry,
+    list_public,
+    public_provider,
+    remove_model,
+    set_active,
+    update_provider_entry,
+)
 from .routes_pages import router as pages_router
 
 
@@ -73,6 +83,80 @@ app.include_router(pages_router)
 
 @app.get("/api/filediff")
 async def filediff_info():
+    return await filediff_status()
+
+
+@app.get("/api/filediff/providers")
+async def filediff_providers():
+    return list_public()
+
+
+@app.post("/api/filediff/providers")
+async def filediff_create_provider(payload: dict):
+    try:
+        item = create_provider_entry(payload or {})
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+    return public_provider(item)
+
+
+@app.put("/api/filediff/providers/{provider_id}")
+async def filediff_update_provider(provider_id: str, payload: dict):
+    try:
+        item = update_provider_entry(provider_id, payload or {})
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+    return public_provider(item)
+
+
+@app.delete("/api/filediff/providers/{provider_id}")
+async def filediff_delete_provider(provider_id: str):
+    try:
+        delete_provider_entry(provider_id)
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
+    return {"ok": True}
+
+
+@app.post("/api/filediff/providers/{provider_id}/refresh")
+async def filediff_refresh_provider(provider_id: str):
+    try:
+        item = await refresh_provider_models(provider_id)
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
+    except Exception as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)[:300]})
+    return public_provider(item)
+
+
+@app.post("/api/filediff/providers/{provider_id}/models")
+async def filediff_add_model(provider_id: str, payload: dict):
+    try:
+        item = add_model(provider_id, str((payload or {}).get("model") or ""))
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+    return public_provider(item)
+
+
+@app.delete("/api/filediff/providers/{provider_id}/models")
+async def filediff_remove_model(provider_id: str, model: str):
+    try:
+        item = remove_model(provider_id, model)
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
+    return public_provider(item)
+
+
+@app.put("/api/filediff/active")
+async def filediff_set_active(payload: dict):
+    try:
+        set_active(str((payload or {}).get("providerId") or ""), (payload or {}).get("model"))
+    except KeyError:
+        return JSONResponse(status_code=404, content={"error": "Provider not found"})
     return await filediff_status()
 
 

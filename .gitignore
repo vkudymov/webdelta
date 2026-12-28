@@ -25,6 +25,10 @@ frontend/out/
 .env.local
 .env.*.local
 
+# Saved LLM API keys and model lists (local only)
+filediff-providers.json
+filediff-providers.json.tmp
+
 # Vite
 .vite/
 

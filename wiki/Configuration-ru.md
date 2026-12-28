@@ -51,10 +51,43 @@ cp .env.example .env
 
 | Переменная | По умолчанию | Назначение |
 |------------|--------------|------------|
-| `FILEDIFF_BASE_URL` | `http://127.0.0.1:1234/v1` | LM Studio или совместимый API |
+| `FILEDIFF_PROVIDER` | `openai` | `openai` (LM Studio / OpenAI / DeepSeek), `gigachat` или `yandexgpt` |
+| `FILEDIFF_BASE_URL` | `http://127.0.0.1:1234/v1` | URL OpenAI-совместимого API. Для GigaChat/YandexGPT не нужен, если не переопределяете хост |
 | `FILEDIFF_MODEL` | пусто | Id модели; если пусто — первая из списка |
-| `FILEDIFF_API_KEY` | `lm-studio` | Ключ API |
+| `FILEDIFF_API_KEY` | `lm-studio` | Ключ API. GigaChat: Authorization key. YandexGPT: API-ключ или IAM-токен |
 | `FILEDIFF_USAGE_PATH` | `results/filediff-usage.jsonl` | Учёт токенов |
+| `FILEDIFF_GIGACHAT_SCOPE` | `GIGACHAT_API_PERS` | Scope OAuth GigaChat (`PERS` / `B2B` / `CORP`) |
+| `FILEDIFF_GIGACHAT_CLIENT_ID` | пусто | Если задан, `FILEDIFF_API_KEY` считается Client Secret |
+| `FILEDIFF_YANDEX_FOLDER_ID` | пусто | Обязателен для YandexGPT |
+| `FILEDIFF_VERIFY_SSL` | `true` | Проверка TLS-сертификата |
+| `FILEDIFF_CA_BUNDLE` | пусто | Файл CA (для GigaChat — корневой сертификат НУЦ Минцифры) |
+
+GigaChat (Россия, без VPN):
+
+```env
+FILEDIFF_PROVIDER=gigachat
+FILEDIFF_API_KEY=<Authorization key>
+FILEDIFF_MODEL=GigaChat
+FILEDIFF_GIGACHAT_SCOPE=GIGACHAT_API_PERS
+```
+
+YandexGPT:
+
+```env
+FILEDIFF_PROVIDER=yandexgpt
+FILEDIFF_API_KEY=<API-ключ>
+FILEDIFF_YANDEX_FOLDER_ID=<id каталога>
+FILEDIFF_MODEL=yandexgpt-5-lite
+```
+
+DeepSeek (OpenAI-совместимый):
+
+```env
+FILEDIFF_PROVIDER=openai
+FILEDIFF_BASE_URL=https://api.deepseek.com/v1
+FILEDIFF_API_KEY=sk-...
+FILEDIFF_MODEL=deepseek-chat
+```
 
 ## Объяснение дельты (опционально)
 

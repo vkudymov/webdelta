@@ -116,7 +116,7 @@ See [[How-Comparison-Works]] for details.
 | `RESULTS_DIR` | Local snapshot folder (default `results`) |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Cloud storage (optional) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | AI explanation (optional) |
-| `FILEDIFF_BASE_URL`, `FILEDIFF_MODEL` | Model-mode file comparison |
+| `FILEDIFF_PROVIDER`, `FILEDIFF_MODEL` | Model-mode file comparison (`openai` / `gigachat` / `yandexgpt`) |
 | `PLAYWRIGHT_CHANNEL` | Browser channel (`chrome-beta` or empty for bundled Chromium) |
 
 Full list: [[Configuration]]

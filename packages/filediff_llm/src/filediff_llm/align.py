@@ -4,7 +4,7 @@ import json
 import time
 from difflib import SequenceMatcher
 
-from .provider import OpenAICompatibleProvider
+from .base import BaseProvider
 from .usage import UsageStore
 
 _WINDOW = 16
@@ -157,7 +157,7 @@ def _accepted(pair: dict, left_ids: set[str], right_ids: set[str]) -> dict | Non
 
 
 async def _ask_window(
-    provider: OpenAICompatibleProvider,
+    provider: BaseProvider,
     filename: str,
     left_blocks: list[dict],
     right_blocks: list[dict],
@@ -202,7 +202,7 @@ async def align_and_compare(
     right_text: str,
     filename: str,
     *,
-    provider: OpenAICompatibleProvider,
+    provider: BaseProvider,
     usage: UsageStore | None = None,
     locale: str = "ru",
     system_prompt: str | None = None,
