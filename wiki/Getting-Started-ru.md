@@ -7,7 +7,7 @@
 | Требование | Заметка |
 |------------|---------|
 | macOS или Linux | На Windows — ручной запуск backend/frontend (см. README) |
-| Python 3.12+ | `run.py` создаёт `.venv` сам |
+| Python 3.12+ | `python3 dev.py` создаёт `.venv` сам |
 | Node.js + npm | Для frontend (Next.js) |
 | Chrome Beta (опционально) | Если в `.env` задан `PLAYWRIGHT_CHANNEL=chrome-beta` |
 
@@ -17,10 +17,10 @@
 git clone <url-репозитория> webdelta
 cd webdelta
 cp .env.example .env
-./dev.sh
+python3 dev.py
 ```
 
-Либо запустите **`run.py`** из Cursor. Скрипт поставит зависимости, Chromium для Playwright и откроет два окна Terminal.
+Скрипт поставит зависимости и Chromium для Playwright, затем запустит worker и frontend в этой консоли. Закройте вкладку терминала (или Ctrl+C), чтобы остановить оба.
 
 Интерфейс: **http://localhost:3000**  
 API: **http://127.0.0.1:8000**

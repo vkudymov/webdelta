@@ -28,16 +28,18 @@ A tool for tracking changes on web pages.
 
 ## Запуск разработки / Dev
 
-В корне есть скрипт, который делает первый запуск (установка зависимостей) и запускает backend+frontend в отдельных окнах Terminal:
+В консоли Cursor, из корня проекта:
 
 ```bash
-./dev.sh
+python3 dev.py
 ```
 
-- Frontend: http://localhost:3000
-- Backend: http://127.0.0.1:8000
+Поднимает worker (API) и frontend в этой же консоли. Закройте вкладку терминала или нажмите Ctrl+C — остановятся оба.
 
-Либо из VS Code / Cursor: запустите `run.py`.
+- Frontend: http://localhost:3000
+- Worker / API: http://127.0.0.1:8000
+
+Отдельные окна macOS Terminal: `./dev.sh` или `run.py`.
 
 ## Portable Windows
 

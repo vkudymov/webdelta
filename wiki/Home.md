@@ -79,7 +79,7 @@ Images and tracking pixels are **not** downloaded.
 ### Development (macOS / Linux)
 
 ```bash
-./dev.sh        # or run.py from VS Code
+python3 dev.py  # Cursor terminal; Ctrl+C or close the tab to stop
 ```
 
 - Frontend: `http://localhost:3000`
