@@ -21,10 +21,12 @@ cp .env.example .env
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `RESULTS_DIR` | `results` | Snapshot root (`<site>/<date>/<time>/`) |
+| `RESULTS_DIR` | `results` | Default snapshot root (`<site>/<date>/<time>/`) |
 | `LOG_DIR` | `log` | JSONL logs by day (`success.log`, `errors.log`) |
 
 `results/` and `log/` are **not** in Git. Copy them manually between machines if needed.
+
+In the UI, under Sites, **Browse** opens the system folder dialog (you can also paste a path). The site list, versions, attachments, downloads, and uploads then use that tree. The choice is stored in `results-dir.json` (not in Git) and overrides `RESULTS_DIR` until you click Default. The header Supabase source does not use this folder.
 
 ## Supabase (optional)
 

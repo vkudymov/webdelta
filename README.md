@@ -65,7 +65,7 @@ The Windows package is a folder with `WebDelta.exe`. End users do not install Py
 cp .env.example .env
 ```
 
-Локальные снимки сохраняются в `RESULTS_DIR` (по умолчанию `results/`). Ключи Supabase нужны только если хотите читать и писать в облако.
+Локальные снимки сохраняются в `RESULTS_DIR` (по умолчанию `results/`). В интерфейсе слева можно выбрать другую папку — сайты, версии и вложения читаются и пишутся оттуда. Ключи Supabase нужны только если хотите читать и писать в облако.
 
 ## Supabase schema
 
@@ -73,7 +73,9 @@ SQL схема лежит в `backend/supabase/schema.sql`. Её можно вы
 
 ## API Endpoints
 
-- `GET /api/storage` — доступные источники (`results`, опционально `supabase`)
+- `GET /api/storage` — доступные источники (`results`, опционально `supabase`) и текущая папка снимков
+- `PUT /api/storage/results-dir` — выбрать локальную папку снимков (`{"path": "..."}`)
+- `POST /api/storage/results-dir/browse` — системный диалог выбора папки
 - `GET /api/pages/check?url=<url>&source=` — проверить наличие сохранённой страницы
 - `POST /api/pages/download` — скачать и сохранить страницу
 - `POST /api/pages/compare` — сравнить текущую версию с сохранённой (в ответе может быть `explanation`)

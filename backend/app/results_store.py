@@ -7,9 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .config import settings
 from .diffing import is_text_content_type
 from .fetcher import sanitize_storage_filename
+from .results_dir import get_results_dir
 
 
 # `/` и символы, недопустимые в имени файла, иначе строка из input разрежется на каталоги.
@@ -36,7 +36,7 @@ def legacy_snapshot_path(url: str, check_name: str | None = None) -> Path:
       results/<safe_url>.json
     Used for backward-compatible 'single file per input' snapshots.
     """
-    return Path(settings.results_dir) / f"{_folder_name(url, check_name)}.json"
+    return get_results_dir() / f"{_folder_name(url, check_name)}.json"
 
 
 def save_legacy_snapshot(url: str, snapshot: dict[str, Any], check_name: str | None = None) -> Path:
@@ -94,7 +94,7 @@ def delete_legacy_snapshot(url: str, check_name: str | None = None) -> None:
 
 
 def site_dir(url: str, check_name: str | None = None) -> Path:
-    return Path(settings.results_dir) / _folder_name(url, check_name)
+    return get_results_dir() / _folder_name(url, check_name)
 
 
 def _format_local_path(captured_at: datetime) -> str:
@@ -434,7 +434,7 @@ def _latest_error_from_base(base: Path) -> dict[str, Any] | None:
 
 def list_sites() -> list[dict[str, Any]]:
     """Build the left-list payload from results/<site>/ dated folders."""
-    root = Path(settings.results_dir)
+    root = get_results_dir()
     if not root.is_dir():
         return []
     sites: list[dict[str, Any]] = []
@@ -483,7 +483,7 @@ def peek_site(folder_name: str) -> dict[str, Any] | None:
     """Read url/checkName from a site folder without deleting it."""
     if not folder_name or folder_name in {".", ".."} or "/" in folder_name or "\\" in folder_name:
         return None
-    base = Path(settings.results_dir) / folder_name
+    base = get_results_dir() / folder_name
     if not base.is_dir():
         return None
     latest = _latest_page_json(base)
@@ -498,8 +498,8 @@ def peek_site(folder_name: str) -> dict[str, Any] | None:
 
 
 def delete_site_dir(folder_name: str) -> bool:
-    root = Path(settings.results_dir).resolve()
-    base = (Path(settings.results_dir) / folder_name).resolve()
+    root = get_results_dir().resolve()
+    base = (get_results_dir() / folder_name).resolve()
     try:
         base.relative_to(root)
     except Exception:
@@ -568,7 +568,7 @@ def load_snapshot(url: str, local_path: str | None = None, check_name: str | Non
 
 
 def _prune_empty_parents(folder: Path) -> None:
-    root = Path(settings.results_dir).resolve()
+    root = get_results_dir().resolve()
     current = folder
     for _ in range(2):
         parent = current.parent
@@ -592,8 +592,8 @@ def delete_site_snapshot(folder_name: str, local_path: str) -> bool:
         return False
     if not folder_name or folder_name in {".", ".."} or "/" in folder_name or "\\" in folder_name:
         return False
-    root = Path(settings.results_dir).resolve()
-    base = (Path(settings.results_dir) / folder_name / local_path).resolve()
+    root = get_results_dir().resolve()
+    base = (get_results_dir() / folder_name / local_path).resolve()
     try:
         base.relative_to(root)
     except Exception:
