@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from fastapi.staticfiles import StaticFiles
+from .export_ui import NextExportStaticFiles
 from playwright.async_api import async_playwright
 
 from . import applog
@@ -212,5 +212,5 @@ def _ui_dir() -> Path:
 
 # Portable build only. Dev (`run` / `dev.sh`) leaves this unset and keeps Next on :3000.
 if os.environ.get("WEBDELTA_SERVE_UI") == "1" and _ui_dir().is_dir():
-    app.mount("/", StaticFiles(directory=str(_ui_dir()), html=True), name="ui")
+    app.mount("/", NextExportStaticFiles(directory=str(_ui_dir()), html=True), name="ui")
 

@@ -53,7 +53,7 @@ powershell -ExecutionPolicy Bypass -File packaging/windows/build.ps1
 
 Либо GitHub Actions: workflow `Windows portable` (вручную или по тегу `v*`). Артефакт: `dist/WebDelta-windows-x64.zip`.
 
-Распакуйте zip в пустую папку и запустите `WebDelta.exe`. В папке лежат `runtime/`, `frontend/out/`, `.playwright-browsers/` и `.env`. Интерфейс и API открываются вместе на `http://127.0.0.1:8765/` (порт из `.env`, если занят — следующий свободный). Закройте окно консоли, чтобы остановить приложение. Снимки пишутся в `results/` рядом с exe. Режим «Модель» по-прежнему требует отдельно запущенный LM Studio. В portable-шаблоне `PLAYWRIGHT_CHANNEL` пустой: используется Chromium из папки, а не Chrome Beta.
+Распакуйте zip в пустую папку и запустите `WebDelta.exe`. В папке лежат `runtime/`, `frontend/out/`, `.playwright-browsers/` и `.env`. Интерфейс и API открываются вместе на `http://127.0.0.1:8765/` (порт из `.env`, если занят — следующий свободный). Проверка WebLLM в браузере: `http://127.0.0.1:8765/webllm-test` или кнопка **WebLLM** в шапке. Закройте окно консоли, чтобы остановить приложение. Снимки пишутся в `results/` рядом с exe. Режим «Модель» по-прежнему требует отдельно запущенный LM Studio. В portable-шаблоне `PLAYWRIGHT_CHANNEL` пустой: используется Chromium из папки, а не Chrome Beta.
 
 The Windows package is a folder with `WebDelta.exe`. End users do not install Python or Node. Mac dev scripts stay as they are. Build the zip on Windows with `packaging/windows/build.ps1`, or via the `Windows portable` GitHub Actions workflow. Unzip into an empty folder and start `WebDelta.exe` (`http://127.0.0.1:8765/`). Close the console window to stop it.
 
