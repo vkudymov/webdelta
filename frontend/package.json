@@ -10,6 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
     "next": "14.2.18",
     "react": "18.3.1",
     "react-dom": "18.3.1"

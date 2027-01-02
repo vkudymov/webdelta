@@ -79,7 +79,7 @@
 ### Разработка (macOS / Linux)
 
 ```bash
-./dev.sh        # или run.py из VS Code / Cursor
+python3 dev.py  # в консоли Cursor; Ctrl+C или закрыть вкладку — остановить
 ```
 
 - Frontend: `http://localhost:3000`

@@ -7,7 +7,7 @@
 | Requirement | Notes |
 |-------------|--------|
 | macOS or Linux | Windows dev: run backend/frontend manually (see README) |
-| Python 3.12+ | `run.py` creates `.venv` automatically |
+| Python 3.12+ | `python3 dev.py` creates `.venv` automatically |
 | Node.js + npm | For the Next.js frontend |
 | Chrome Beta (optional) | Only if `PLAYWRIGHT_CHANNEL=chrome-beta` in `.env` |
 
@@ -17,10 +17,10 @@
 git clone <your-repo-url> webdelta
 cd webdelta
 cp .env.example .env
-./dev.sh
+python3 dev.py
 ```
 
-Or open the project in Cursor and run **`run.py`** (Run Python File). It installs dependencies, Playwright Chromium, and opens two Terminal windows.
+The script installs dependencies and Playwright Chromium, then starts the worker and frontend in this terminal. Close the terminal tab (or press Ctrl+C) to stop both.
 
 Open the UI: **http://localhost:3000**  
 API: **http://127.0.0.1:8000**

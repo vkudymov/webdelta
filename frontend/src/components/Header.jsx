@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext } from "react";
+import Link from "next/link";
 import { LocaleContext } from "../lib/locale";
 import { useStorageSource } from "../lib/storage";
 import { useCompareEngine } from "../lib/compareEngine";
@@ -69,6 +70,13 @@ export default function Header({ onOpenHelp, onOpenModels }) {
           >
             {t("engineModel")}
           </button>
+          <Link
+            href="/webllm-test"
+            title={t("engineWebllmHint")}
+            className="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/10 hover:bg-white/20 transition-all"
+          >
+            {t("engineWebllm")}
+          </Link>
           {engine === "llm" && (modelOptions.length > 0 || models.length > 0) && (
             <select
               value={selectedKey}
