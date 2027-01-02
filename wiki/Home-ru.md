@@ -113,7 +113,7 @@ python3 dev.py  # в консоли Cursor; Ctrl+C или закрыть вкл�
 
 | Переменная | Назначение |
 |------------|------------|
-| `RESULTS_DIR` | Папка снимков (по умолчанию `results`) |
+| `RESULTS_DIR` | Папка снимков по умолчанию (`results`). В интерфейсе можно выбрать другую. |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Облако (опционально) |
 | `OPENAI_API_KEY`, `OPENAI_MODEL` | Объяснение дельты (опционально) |
 | `FILEDIFF_PROVIDER`, `FILEDIFF_MODEL` | Сверка файлов в режиме «Модель» (`openai` / `gigachat` / `yandexgpt`) |

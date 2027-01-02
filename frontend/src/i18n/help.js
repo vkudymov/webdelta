@@ -34,7 +34,7 @@ export const helpContent = {
           {
             type: "ul",
             items: [
-              "Слева — список сайтов и их версий. На карточке сайта — иконка загрузки локальных файлов (рядом с удалением).",
+              "Слева — список сайтов и их версий. Над списком кнопка «Выбрать» открывает системный диалог папки снимков. На карточке сайта — иконка загрузки локальных файлов (рядом с удалением).",
               "Справа сверху — название проверки, URL и кнопки «Скачать страницу» и «Показать дельту».",
               "В шапке — источник данных (Файлы / Supabase), способ сверки (Хеш / Модель), язык и эта справка.",
             ],
@@ -171,12 +171,12 @@ export const helpContent = {
         blocks: [
           {
             type: "p",
-            text: "Каждое чтение страницы всегда сохраняется локально в папку results/<сайт>/<дата>/<время>/: текст в page.json, документы в files/. Это основной архив. Каталог results не попадает в Git.",
+            text: "Каждое чтение страницы всегда сохраняется локально в выбранную папку снимков: <сайт>/<дата>/<время>/, текст в page.json, документы в files/. По умолчанию это RESULTS_DIR (обычно results/). Каталог не попадает в Git.",
           },
           {
             type: "ul",
             items: [
-              "«Файлы» в шапке — работа только с этой папкой. Так приложение работает сразу, без облака.",
+              "«Файлы» в шапке — работа только с выбранной папкой снимков. Слева, под «Сайты», кнопка «Выбрать» открывает системный диалог папки. Так приложение работает сразу, без облака.",
               "«Supabase» — дополнительная облачная копия тех же снимков. Кнопка активна, только если в .env заданы SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY.",
               "Схема таблиц: backend/supabase/schema.sql (выполнить в SQL Editor проекта Supabase под service role).",
               "Список слева показывает данные выбранного источника. Переключение сбрасывает выбранные версии и текущую дельту.",
@@ -289,7 +289,7 @@ export const helpContent = {
           {
             type: "ul",
             items: [
-              "Left: list of sites and their versions. Each site card has an upload icon (next to delete) to add local files.",
+              "Left: list of sites and their versions. Above the list, Browse opens the system folder dialog. Each site card has an upload icon (next to delete) to add local files.",
               "Top right: check name, URL, and the Download page / Show Delta buttons.",
               "Header: data source (Files / Supabase), compare mode (Hash / Model), language, and this help.",
             ],
@@ -426,12 +426,12 @@ export const helpContent = {
         blocks: [
           {
             type: "p",
-            text: "Every page read is always stored locally under results/<site>/<date>/<time>/: text in page.json, documents in files/. This is the main archive. The results folder is not committed to Git.",
+            text: "Every page read is always stored locally in the chosen snapshots folder: <site>/<date>/<time>/, text in page.json, documents in files/. The default is RESULTS_DIR (usually results/). That folder is not committed to Git.",
           },
           {
             type: "ul",
             items: [
-              "Files in the header uses only that folder. The app works this way with no cloud setup.",
+              "Files in the header uses only the chosen snapshots folder. On the left, under Sites, Browse opens the system folder dialog. The app works this way with no cloud setup.",
               "Supabase is an extra cloud copy of the same snapshots. The button is enabled only when .env has SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
               "Table schema: backend/supabase/schema.sql (run it in the Supabase SQL Editor with the service role).",
               "The left list shows the selected source. Switching source clears selected versions and the current delta.",

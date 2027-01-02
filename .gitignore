@@ -29,6 +29,10 @@ frontend/out/
 filediff-providers.json
 filediff-providers.json.tmp
 
+# Chosen local snapshot folder (path only, machine-specific)
+results-dir.json
+results-dir.json.tmp
+
 # Vite
 .vite/
 

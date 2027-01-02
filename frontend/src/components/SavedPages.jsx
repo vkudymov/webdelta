@@ -127,14 +127,23 @@ export default function SavedPages({
   versionAId,
   versionBId,
 }) {
-  const { t } = useTranslation();
-  const { source } = useStorageSource();
+  const { t, locale } = useTranslation();
+  const {
+    source,
+    resultsDir,
+    defaultResultsDir,
+    resultsDirExists,
+    resultsDirIsDefault,
+    applyResultsDir,
+  } = useStorageSource();
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
   const [errorPage, setErrorPage] = useState(null);
   const [collapsed, setCollapsed] = useState({});
   const [uploadingId, setUploadingId] = useState(null);
+  const [draftResultsDir, setDraftResultsDir] = useState("");
+  const [applyingDir, setApplyingDir] = useState(false);
   const uploadPageRef = useRef(null);
   const fileInputRef = useRef(null);
 
@@ -150,9 +159,13 @@ export default function SavedPages({
   }, []);
 
   useEffect(() => {
+    setDraftResultsDir(resultsDir || "");
+  }, [resultsDir]);
+
+  useEffect(() => {
     setPages([]);
     setLoading(true);
-  }, [source]);
+  }, [source, resultsDir]);
 
   useEffect(() => {
     let cancelled = false;
@@ -169,7 +182,45 @@ export default function SavedPages({
     return () => {
       cancelled = true;
     };
-  }, [refreshToken, source]);
+  }, [refreshToken, source, resultsDir]);
+
+  const handleApplyResultsDir = async (path) => {
+    const next = String(path || "").trim();
+    if (!next || applyingDir) return;
+    setApplyingDir(true);
+    try {
+      await applyResultsDir(next);
+      onNotify?.("success", t("resultsDirApplied"));
+    } catch (error) {
+      onNotify?.("error", error.message || t("networkError"));
+    } finally {
+      setApplyingDir(false);
+    }
+  };
+
+  const handleBrowseResultsDir = async () => {
+    if (applyingDir) return;
+    setApplyingDir(true);
+    try {
+      const { res, data } = await apiFetch(
+        `/api/storage/results-dir/browse?locale=${encodeURIComponent(locale || "ru")}`,
+        { method: "POST" }
+      );
+      if (!res.ok) {
+        throw new Error(data.error || t("resultsDirBrowseFailed"));
+      }
+      if (data.cancelled) return;
+      const next = String(data.path || "").trim();
+      if (!next) return;
+      setDraftResultsDir(next);
+      await applyResultsDir(next);
+      onNotify?.("success", t("resultsDirApplied"));
+    } catch (error) {
+      onNotify?.("error", error.message || t("resultsDirBrowseFailed"));
+    } finally {
+      setApplyingDir(false);
+    }
+  };
 
   const handleDelete = async (id) => {
     try {
@@ -265,6 +316,70 @@ export default function SavedPages({
     <>
     <aside className="bg-white rounded-2xl shadow-xl p-4 h-fit sticky top-4 max-h-[calc(100vh-6rem)] overflow-y-auto">
       <h2 className="text-lg font-semibold text-gray-800 mb-3">{t("siteList")}</h2>
+      <div className="mb-3 rounded-xl border border-gray-200 bg-white p-2.5">
+        <label className="block text-xs font-medium text-gray-600 mb-1.5" htmlFor="results-dir-path">
+          {t("resultsDirLabel")}
+        </label>
+        <div className="flex gap-1.5">
+          <input
+            id="results-dir-path"
+            type="text"
+            value={draftResultsDir}
+            onChange={(event) => setDraftResultsDir(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                handleApplyResultsDir(draftResultsDir);
+              }
+            }}
+            placeholder={defaultResultsDir || t("resultsDirPlaceholder")}
+            title={draftResultsDir || defaultResultsDir || t("resultsDirPlaceholder")}
+            spellCheck={false}
+            disabled={applyingDir}
+            className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-slate-50 px-2.5 py-1.5 text-[11px] text-gray-800 font-mono"
+          />
+          <button
+            type="button"
+            onClick={handleBrowseResultsDir}
+            disabled={applyingDir}
+            title={t("resultsDirBrowseTitle")}
+            aria-label={t("resultsDirBrowseTitle")}
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"
+              />
+            </svg>
+            {t("resultsDirBrowse")}
+          </button>
+        </div>
+        <p className="mt-1 text-[11px] leading-snug text-gray-500">{t("resultsDirHint")}</p>
+        {!resultsDirExists && resultsDir ? (
+          <p className="mt-1 text-[11px] leading-snug text-amber-700">{t("resultsDirMissing")}</p>
+        ) : null}
+        <div className="mt-2 flex gap-2">
+          <button
+            type="button"
+            onClick={() => handleApplyResultsDir(draftResultsDir)}
+            disabled={applyingDir || !String(draftResultsDir || "").trim()}
+            className="rounded-lg bg-blue-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {t("resultsDirApply")}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleApplyResultsDir(defaultResultsDir)}
+            disabled={applyingDir || !defaultResultsDir || (resultsDirIsDefault && draftResultsDir === resultsDir)}
+            className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {t("resultsDirDefault")}
+          </button>
+        </div>
+      </div>
       <input
         ref={fileInputRef}
         type="file"

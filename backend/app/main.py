@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,6 +13,10 @@ from playwright.async_api import async_playwright
 
 from . import applog
 from .config import ROOT_DIR, settings
+from .results_dir import get_results_dir
+from .results_dir import pick_directory
+from .results_dir import public_info as results_dir_info
+from .results_dir import set_results_dir
 from .agent import build_explainer
 from .repository import get_repo
 from .filediff_bridge import filediff_status, refresh_provider_models
@@ -174,8 +179,31 @@ async def storage_info(request: Request):
     return {
         "supabaseConfigured": configured,
         "sources": sources,
-        "resultsDir": "results",
+        **results_dir_info(),
     }
+
+
+@app.put("/api/storage/results-dir")
+async def storage_set_results_dir(payload: dict):
+    try:
+        set_results_dir(str((payload or {}).get("path") or ""))
+    except ValueError as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+    return results_dir_info()
+
+
+@app.post("/api/storage/results-dir/browse")
+async def storage_browse_results_dir(request: Request):
+    locale = str(request.query_params.get("locale") or "ru").lower()
+    prompt = "Select snapshots folder" if locale.startswith("en") else "Выберите папку снимков"
+    initial = str(get_results_dir())
+    try:
+        path = await asyncio.to_thread(pick_directory, initial, prompt)
+    except Exception as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)[:300]})
+    if not path:
+        return {"cancelled": True}
+    return {"cancelled": False, "path": path}
 
 
 def _ui_dir() -> Path:

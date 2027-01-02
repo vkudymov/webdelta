@@ -19,7 +19,7 @@ import { formatSnapshotLabel } from "../lib/snapshotLabel";
 
 function AppContent() {
   const { t, locale } = useTranslation();
-  const { source } = useStorageSource();
+  const { source, resultsDir } = useStorageSource();
   const { engine, model, providerId, refresh } = useCompareEngine();
   const [url, setUrl] = useState("");
   const [checkName, setCheckName] = useState("");
@@ -55,7 +55,7 @@ function AppContent() {
     setVersionB(null);
     setComparison(null);
     setShowDelta(false);
-  }, [source]);
+  }, [source, resultsDir]);
 
   const sameSnapshot = (left, right) =>
     left != null && right != null && String(left) === String(right);
